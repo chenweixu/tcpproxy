@@ -1,0 +1,73 @@
+#============================
+# my ignore file
+*.pid
+*.log
+*.exe
+*.mp3
+# *.key
+*.ddl
+*.tar.gz
+*.xz
+
+
+# my ignore dir
+.vscode/
+produce.md
+
+# go
+go/learn/key/
+gowork/project/*/bin/*
+
+# rust
+debug/
+release/
+rls/
+#============================
+
+# Windows:
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Python:
+*.py[cod]
+*.pid
+*$py.class
+.python-version
+*.egg
+.ropeproject
+pip-log.txt
+pip-delete-this-directory.txt
+__pycache__/*
+code/.idea/
+code/flask/bunny/.idea/
+dist/
+build/
+eggs/
+.eggs/
+*.egg-info/
+
+# py Environments
+.env
+.venv
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+
+# java
+.classpath
+.project
+.settings/
+.metadata/
+*.jar
+*.class
+
+# C extensions
+*.so
+
+
+# node web
+node_modules/
+dist/*

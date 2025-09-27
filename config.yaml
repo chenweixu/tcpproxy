@@ -1,0 +1,44 @@
+runMode: client      # client | server
+serverModeName:
+  - proxy-aws-110-pro-service1
+  - proxy-aws-110-pro-service2
+
+client:
+  - name: b1-79-31002
+    port: 31002
+  - name: b1-79-31003
+    port: 31003
+
+service:
+  - name: aws-110-pro-service1
+    ip: 192.168.86.12
+    port: 41004
+
+  - name: aws-110-pro-service2-node1
+    ip: 192.168.86.12
+    port: 55106
+
+
+proxyServer:
+  - name: proxy-aws-110-pro-service1
+    ip: 172.16.5.100
+    ports: 41500,41501-41529
+
+  - name: proxy-aws-110-pro-service2
+    ip: 172.16.5.100
+    ports: 41540,41541-41569
+
+channelMap:
+  - name: channel-1-to-tha-pro-service1-p2p
+    enable: true
+    client: b1-79-31002
+    service: aws-110-pro-service1
+    proxy:
+      - proxy-aws-110-pro-service1
+
+  - name: channel-2-to-tha-pro-service2-p2p
+    enable: true
+    client: b1-79-31003
+    service: aws-110-pro-service2-node1
+    proxy:
+      - proxy-aws-110-pro-service2
