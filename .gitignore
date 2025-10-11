@@ -9,6 +9,7 @@
 *.tar.gz
 *.xz
 
+config.yaml
 
 # my ignore dir
 .vscode/

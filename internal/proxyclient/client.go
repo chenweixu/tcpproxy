@@ -70,12 +70,13 @@ func (c *Client) handleConnection(clientConn net.Conn, channel config.Channel) {
 	defer clientConn.Close()
 
 	destAddr := net.JoinHostPort(channel.DestServer.IP, fmt.Sprintf("%d", channel.DestServer.Port))
-	log.Printf("Received connection channel: %s from: %s, to: %s", channel.Name, clientConn.RemoteAddr(), destAddr)
+
+	channelInfo := fmt.Sprintf("channel: %s, from: %s, to: %s", channel.Name, clientConn.RemoteAddr(), destAddr)
 
 	// 选择代理服务器和端口
 	proxyConn, err := c.selectAndConnectProxy(channel)
 	if err != nil {
-		log.Printf("Failed to connect to proxy: %v", err)
+		log.Printf("Failed select proxy server, %s, err: %v", channelInfo, err)
 		return
 	}
 	defer proxyConn.Close()
@@ -84,7 +85,7 @@ func (c *Client) handleConnection(clientConn net.Conn, channel config.Channel) {
 	handshakeData := handshake.GenerateHandshake()
 	_, err = proxyConn.Write(handshakeData)
 	if err != nil {
-		log.Printf("Failed to send handshake: %v", err)
+		log.Printf("Failed send handshake, %s, err: %v", channelInfo, err)
 		return
 	}
 
@@ -92,20 +93,22 @@ func (c *Client) handleConnection(clientConn net.Conn, channel config.Channel) {
 	handshakeBuf := make([]byte, 1024)
 	_, err = proxyConn.Read(handshakeBuf)
 	if err != nil {
-		log.Printf("Failed to read handshake response: %v", err)
+		log.Printf("Failed read handshake response, %s, err: %v", channelInfo, err)
 		return
 	}
 
 	// 验证握手响应
 	if !handshake.VerifyHandshakeClient(handshakeBuf) {
-		log.Printf("Invalid handshake response: %s", handshakeBuf)
+		log.Printf("Invalid handshake response, %s, response: %s", channelInfo, handshakeBuf)
 		return
 	}
+
+	log.Printf("Received connection, %s, proxyServer: %s:%d", channelInfo, proxyConn.RemoteAddr().String(), channel.DestServer.Port)
 
 	// 开始转发数据
 	err = relay.RelayConn(clientConn, proxyConn)
 	if err != nil {
-		log.Printf("Relay error: %v", err)
+		log.Printf("Relay error, %s, err: %v", channelInfo, err)
 	}
 }
 
